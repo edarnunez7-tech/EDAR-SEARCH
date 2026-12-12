@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030914">
+<title>EDAR SEARCH | Beyond the Web</title>
+<style>
+:root{
+ --bg:#030914;--blue:#168cff;--cyan:#55e6ff;--ice:#dff8ff;
+ --muted:#7e9bb9;--stroke:rgba(80,177,255,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{
+ min-height:100vh;overflow:hidden;color:#effaff;background:
+ radial-gradient(ellipse at 50% 42%,rgba(0,106,210,.17),transparent 38%),
+ radial-gradient(ellipse at 12% 8%,rgba(0,216,255,.09),transparent 30%),
+ radial-gradient(ellipse at 90% 88%,rgba(24,86,220,.12),transparent 35%),var(--bg);
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:linear-gradient(rgba(80,160,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(80,160,255,.08) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000 5%,transparent 78%)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(transparent 50%,rgba(0,0,0,.11) 50%);background-size:100% 4px;opacity:.13}
+.top{position:absolute;top:0;left:0;right:0;height:78px;padding:0 clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(91,184,255,.12);background:rgba(3,10,22,.38);backdrop-filter:blur(16px);z-index:2}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{height:39px;width:39px;border:1px solid rgba(93,220,255,.7);border-radius:12px;display:grid;place-items:center;color:#04111e;font-weight:950;font-size:20px;background:linear-gradient(140deg,#9af4ff,#168cff);box-shadow:0 0 24px rgba(42,174,255,.4),inset 0 0 10px #fff8}
+.brand-name{font-size:14px;letter-spacing:3px;font-weight:850}
+.brand-sub{font-size:8px;letter-spacing:2.7px;color:#75a9d1;margin-top:4px}
+.live{display:flex;align-items:center;gap:9px;color:#91bad7;font-size:9px;letter-spacing:2px}
+.live i{width:6px;height:6px;border-radius:50%;background:#5cf2c2;box-shadow:0 0 12px #5cf2c2}
+main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:110px 20px 75px}
+.center{width:min(790px,100%);text-align:center;transform:translateY(-1vh)}
+.orbit-wrap{height:130px;position:relative;display:grid;place-items:center;margin-bottom:8px}
+.core{width:82px;height:82px;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d5fbff,#3abfff 22%,#0873d6 54%,#04152d 74%);box-shadow:0 0 22px #25a9ff,0 0 65px #0878ff77,inset -10px -12px 24px #00132d}
+.core:before,.core:after{content:"";position:absolute;border:1px solid rgba(92,219,255,.42);border-radius:50%;inset:-17px;transform:rotate(-24deg) scaleY(.42)}
+.core:after{inset:-30px;transform:rotate(42deg) scaleY(.32);border-color:rgba(36,146,255,.4)}
+.core span{font-size:29px;font-weight:950;color:#e8fcff;text-shadow:0 0 12px #fff}
+.orbit{position:absolute;width:170px;height:64px;border:1px solid rgba(62,173,255,.4);border-radius:50%;transform:rotate(-24deg);animation:spin 13s linear infinite}
+.orbit.two{width:205px;height:78px;transform:rotate(42deg);animation-direction:reverse;animation-duration:18s;border-color:rgba(76,226,255,.25)}
+@keyframes spin{to{rotate:360deg}}
+.kicker{font-size:9px;letter-spacing:4px;color:#7ccfff;text-transform:uppercase;margin:16px 0}
+h1{font-size:clamp(39px,7.5vw,76px);line-height:.98;letter-spacing:-3.8px;margin:0;font-weight:850}
+h1 span{background:linear-gradient(100deg,#fff 5%,#a4eaff 42%,#42aaff 75%,#b7caff);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(52,169,255,.18))}
+.desc{margin:18px auto 33px;max-width:470px;color:#88a7c5;font-size:13px;line-height:1.7}
+.search-shell{position:relative;padding:1px;border-radius:19px;background:linear-gradient(110deg,rgba(75,196,255,.85),rgba(41,112,255,.2),rgba(92,226,255,.72));box-shadow:0 0 0 5px rgba(31,132,255,.045),0 16px 70px rgba(0,91,202,.16)}
+.search-shell:before{content:"";position:absolute;inset:-1px;border-radius:20px;filter:blur(15px);background:linear-gradient(90deg,#138fff55,#55e6ff22,#138fff55);z-index:-1}
+form{display:flex;align-items:center;gap:12px;background:rgba(5,17,34,.97);border-radius:18px;padding:9px 10px 9px 19px}
+.search-symbol{font-size:23px;color:#70d9ff;text-shadow:0 0 14px #35baff}
+input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#f1fbff;font-size:15px;padding:14px 0}
+input::placeholder{color:#6685a5}
+.submit{border:0;border-radius:12px;padding:13px 21px;color:white;font-weight:800;font-size:12px;letter-spacing:.4px;background:linear-gradient(120deg,#139cff,#2469ee);box-shadow:0 5px 24px #087ff455;transition:.2s}
+.submit:hover{transform:translateY(-1px);filter:brightness(1.15);box-shadow:0 8px 30px #087ff477}
+.powered{margin-top:17px;display:flex;align-items:center;justify-content:center;gap:8px;color:#6889aa;font-size:9px;letter-spacing:2.5px}
+.powered b{color:#b6e8ff;font-size:10px;letter-spacing:1.6px}
+.powered .mini{width:5px;height:5px;background:#52d9ff;border-radius:50%;box-shadow:0 0 9px #52d9ff}
+.bottom{position:absolute;bottom:25px;left:0;right:0;text-align:center;color:#476784;font-size:8px;letter-spacing:2.4px;z-index:2}
+.corner{position:absolute;width:48px;height:48px;opacity:.55}
+.tl{top:100px;left:clamp(18px,4vw,55px);border-top:1px solid #328dc8;border-left:1px solid #328dc8}
+.tr{top:100px;right:clamp(18px,4vw,55px);border-top:1px solid #328dc8;border-right:1px solid #328dc8}
+.bl{bottom:90px;left:clamp(18px,4vw,55px);border-bottom:1px solid #328dc8;border-left:1px solid #328dc8}
+.br{bottom:90px;right:clamp(18px,4vw,55px);border-bottom:1px solid #328dc8;border-right:1px solid #328dc8}
+@media(max-width:560px){
+ .top{height:66px}.brand-name{font-size:12px}.live{font-size:0}.live i{width:7px;height:7px}
+ main{padding:90px 17px 65px}.center{transform:none}.orbit-wrap{height:115px}.core{width:70px;height:70px}
+ h1{letter-spacing:-2.4px}.desc{font-size:12px;margin:15px auto 26px}
+ form{gap:8px;padding-left:13px}.submit{padding:12px 13px;font-size:11px}input{font-size:13px}
+ .corner{width:25px;height:25px}.tl,.tr{top:82px}.bl,.br{bottom:67px}.bottom{bottom:16px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">
+  <div class="mark">E</div>
+  <div><div class="brand-name">EDAR SEARCH</div><div class="brand-sub">BEYOND THE WEB</div></div>
+ </div>
+ <div class="live"><i></i> SEARCH SYSTEM READY</div>
+</header>
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<main>
+ <section class="center">
+  <div class="orbit-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="core"><span>E</span></div></div>
+  <div class="kicker">A new way to explore</div>
+  <h1>Search the <span>unknown.</span></h1>
+  <p class="desc">Un buscador. Todo Internet. Escribe lo que quieras encontrar y explora la web.</p>
+  <div class="search-shell">
+   <form id="searchForm">
+    <span class="search-symbol">⌕</span>
+    <input id="searchInput" type="search" placeholder="Buscar páginas, juegos, ideas..." autocomplete="off" aria-label="Buscar con DuckDuckGo" required>
+    <button class="submit" type="submit">EXPLORAR ↗</button>
+   </form>
+  </div>
+  <div class="powered"><span class="mini"></span> POWERED BY <b>DUCKDUCKGO</b> <span class="mini"></span></div>
+ </section>
+</main>
+<div class="bottom">EDAR SEARCH SYSTEMS · FUTURISTIC BLUE INTERFACE</div>
+<script>
+"use strict";
+document.getElementById("searchForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ const query=document.getElementById("searchInput").value.trim();
+ if(!query)return;
+ const target=new URL("https://duckduckgo.com/");
+ target.searchParams.set("q",query);
+ window.location.assign(target.toString());
+});
+</script>
+</body>
+</html>
